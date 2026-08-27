@@ -1,0 +1,30 @@
+{
+  "skill_name": "obsidian-to-apple-notes",
+  "note": "These need a real Mac with Notes and a sample vault. They are not runnable in a sandbox without a macOS host.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've got an Obsidian vault in iCloud called Reading Notes and I want the whole thing in Apple Notes, in a folder called Obsidian, keeping the same subfolders. Images need to come across too.",
+      "expected_output": "Asks where the vault is / confirms structure and syntax handling, warns up front that created dates cannot be preserved, converts, runs a small pilot into a throwaway folder before the full run, then verifies note counts against the vault and reports any missing or misplaced notes.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I tried importing my markdown notes into Apple Notes and all the pictures came through as blank grey file boxes. Any way to fix that?",
+      "expected_output": "Identifies the cause (AppleScript body / Notes importers do not carry image data on current macOS), explains the clipboard-RTFD route, and offers to run the migration properly.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "the migration finished but two of my notes are missing even though it said 82 created 0 failed",
+      "expected_output": "Explains the swallowed-Cmd-N failure mode, uses verify.py to identify which notes are missing, finds the neighbouring note that absorbed them, deletes it, and re-runs those notes with a higher --settle value.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "can you dump my whole obsidian vault into apple notes without messing up the folders? it's at ~/Documents/brain",
+      "expected_output": "Handles a non-iCloud vault path, mirrors the folder tree, and verifies placement afterwards.",
+      "files": []
+    }
+  ]
+}
